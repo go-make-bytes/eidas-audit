@@ -7,6 +7,7 @@ runs the service or integrates against it.
 
 ### Changed
 
+- **go-platform-kit v1.18.0.** A request's trace no longer carries the caller's address; the request log keeps it (`source.ip`).
 - **An event that could not be stored is read again after a wait** (go-platform-kit v1.17.0): 1 s after the first
   failure, doubling up to 5 minutes, without a maximum, so an event is not given up while the database is away. It was
   read again at once, without end: a database outage filled the log and kept a processor busy. After a long outage the
