@@ -111,7 +111,7 @@ The persistence contract (`store.Store`) is one interface with two backends — 
 
 ## Consume → verify → append
 
-For each delivered message the consumer decodes the envelope, hands it to the store, and the store links it into the chain. Delivery is at-least-once: a handler that returns an error naks the message so JetStream redelivers it — an audit event is **never silently dropped** — and event-id idempotency makes redelivery safe.
+For each delivered message the consumer decodes the envelope, hands it to the store, and the store links it into the chain. Delivery is at-least-once: a handler that returns an error has JetStream deliver the message again after a wait (1 s, doubling up to 5 minutes, with no maximum number of deliveries) — an audit event is **never silently dropped** — and event-id idempotency makes redelivery safe. A message that is not a valid event is ended and logged once as an error; no redelivery could cure it.
 
 ```mermaid
 sequenceDiagram
@@ -140,7 +140,7 @@ sequenceDiagram
         P-->>S: error chain_mismatch
         S-->>C: error
         C->>E: ChainMismatch(event_id)
-        C-->>JS: nak → redeliver
+        C-->>JS: nak with a wait → redeliver
     end
 ```
 

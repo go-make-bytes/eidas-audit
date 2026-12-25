@@ -3,6 +3,25 @@
 Notable changes to this service, newest first, per release. This file is written for whoever
 runs the service or integrates against it.
 
+## v0.3.1
+
+### Changed
+
+- **An event that could not be stored is read again after a wait** (go-platform-kit v1.17.0): 1 s after the first
+  failure, doubling up to 5 minutes, without a maximum, so an event is not given up while the database is away. It was
+  read again at once, without end: a database outage filled the log and kept a processor busy. After a long outage the
+  last events can take up to 5 minutes to arrive.
+- **A message that is not a valid event is ended and logged once as an error,** with its subject and its number in the
+  stream, never its content. It was read again without end. The message itself stays in the stream until the stream's
+  size cap drops it (`EIDAS_AUDIT_STREAM_MAX_BYTES`).
+
+### Notes
+
+- Events can be chained in another order than they happened: one that failed is chained after the ones behind it. That
+  was so before; `occurred_at` is the time to sort by.
+- The stream drops its oldest messages at its size cap, stored or not. An outage longer than the cap holds loses events:
+  size `EIDAS_AUDIT_STREAM_MAX_BYTES` for the longest outage you want to outlast (128 MiB is about 250k events).
+
 ## v0.3.0
 
 ### Changed
