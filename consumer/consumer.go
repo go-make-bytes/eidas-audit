@@ -132,9 +132,9 @@ func (t *Task) Stop() {
 	}
 }
 
-// handle persists one event into the hash-chained store. Returning an error naks
-// the message so JetStream redelivers (an audit event is never silently dropped);
-// the store's event_id idempotency makes a redelivery safe.
+// handle persists one event into the hash-chained store. Returning an error has the
+// message delivered again after a growing wait, without a maximum (an audit event is
+// never silently dropped); the store's event_id idempotency makes a redelivery safe.
 func (t *Task) handle(ctx context.Context, ev *broker.Envelope) error {
 	res, err := t.cfg.Store.Append(ctx, ev, t.cfg.SourceService)
 	if err != nil {
