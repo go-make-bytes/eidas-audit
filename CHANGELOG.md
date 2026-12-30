@@ -3,6 +3,12 @@
 Notable changes to this service, newest first, per release. This file is written for whoever
 runs the service or integrates against it.
 
+## v0.3.3
+
+### Changed
+
+- go-sec-events v1.6.0 and the database driver pgx v5.14.1. Nothing to do.
+
 ## v0.3.2
 
 ### Changed
