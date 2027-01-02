@@ -68,8 +68,8 @@ The three that carry the most weight:
 Also load-bearing:
 
 - **Append-only.** The database role holds EXECUTE-only grants and reaches nothing but procedures;
-  `UPDATE` and `DELETE` are revoked and guarded, and deletion exists only through a deliberate
-  retention purge. A change that opens any other route is the change, not a side effect of one.
+  a trigger refuses `UPDATE` and `DELETE`, and no retention purge is implemented yet. A change that
+  opens any other route is the change, not a side effect of one.
 - **Both store backends implement the same semantics.** The in-memory backend is what the tests
   prove behaviour against, so a rule that lands in only one of the two is a rule the tests cannot
   see. The PostgreSQL half of a rule may also live in the schema's procedures, which are deployed

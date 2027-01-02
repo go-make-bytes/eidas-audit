@@ -74,7 +74,7 @@ There is no bug-bounty programme. We are grateful anyway, and we say so publicly
 **What must never be in this store, or leak out of it.**
 
 - Document content, free text, or any personal data beyond the pseudonymous references the envelope
-  contract allows. This is a permanent, court-grade record: anything that lands in it is very hard
+  contract allows. This is a permanent record: anything that lands in it is very hard
   to unland, which is exactly why the producer strips token-shaped values and the sink stores
   references rather than identities.
 - Broker credentials or TLS key material reaching a log line, an error body or a stored record.
@@ -98,10 +98,11 @@ finding against its producer, not against this service, unless this service mish
 given. A report that an API *implies* this service validated the signature it recorded **is** a real
 finding.
 
-Two documented limitations are not vulnerabilities in themselves, though a concrete exploitation of
-either is: there is no read/verify HTTP API yet, so chain verification is done out of band; and the
+These documented limitations are not vulnerabilities in themselves, though a concrete exploitation of
+one is: there is no read/verify HTTP API yet, so chain verification is done out of band; the
 canonical form depends on a lossless envelope round-trip rather than a format-independent
-canonicalisation.
+canonicalisation; and the chain has no key and no anchor outside the database, so on its own it does
+not protect against someone with owner-level access to that database.
 
 ## Scope
 
